@@ -1,0 +1,658 @@
+// import file to font app
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;200;300;400;500;600;700;800&display=swap");
+
+// import file to media cwery
+@import "_breakpoints.scss";
+
+// import create Custom-Scrollbars-&-Selection-color
+@import "_Custom-Scrollbars-&-Selection-color.scss";
+
+// import containerScreen
+@import "_containerScreen.scss";
+/*! start variables*/
+
+$colorNormal: #ffffff;
+$colorDark: #111111;
+$colorHeading: #242b37;
+$colorSubheading: #5c6779;
+$color-beaver: #9e7f66;
+$card-shadow: 0 7.5rem 10rem -5rem rgba(56, 66, 85, 0.5);
+$color-error: #b54949;
+
+/*! end variables*/
+/*! start Global Rules*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  line-height: 1.15;
+}
+body {
+  font-family: "League Spartan", sans-serif;
+}
+
+.error {
+  color: $color-error;
+  border-bottom: 1px solid $color-error !important;
+}
+.error-text,
+.success-text {
+  display: flex;
+  justify-content: flex-start;
+  align-content: space-between;
+  padding: 0.75rem 0rem 0.75rem 0.75rem;
+  white-space: nowrap;
+  font: {
+    size: 0.75rem;
+    weight: 400;
+    family: "League Spartan", sans-serif;
+    style: italic;
+  }
+  &::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 700;
+    padding: 0rem 0.375rem;
+  }
+}
+.error-text {
+  color: $color-error;
+  &::after {
+    content: "\21";
+  }
+}
+.success {
+  color: $color-beaver;
+  border-bottom: 1px solid $color-beaver !important;
+}
+.success-text {
+  color: $color-beaver;
+  &::after {
+    content: "\f00c";
+  }
+}
+
+%field {
+  width: -webkit-fill-available;
+  padding: 0.75rem 0rem;
+  input {
+    outline-style: none;
+    border: none;
+    border-bottom: 1px solid $colorHeading;
+    padding: 0rem 0rem 1rem 0.75rem;
+    width: 100%;
+    opacity: 0.5;
+    text-transform: capitalize;
+    background: transparent;
+    background-color: transparent;
+    font: {
+      size: 1.2rem;
+      weight: 200;
+      family: "League Spartan", sans-serif;
+    }
+    &:hover,
+    &:focus {
+      cursor: pointer;
+      opacity: 1;
+    }
+  }
+}
+
+%btnBook {
+  width: -webkit-fill-available;
+  padding: 0.9375rem 3.75rem;
+  margin-top: 1.75rem;
+  outline-style: none;
+  border: 1px solid $colorDark;
+  background-color: $colorDark;
+  color: $colorNormal;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  font: {
+    size: 1rem;
+    weight: 300;
+    family: "League Spartan", sans-serif;
+  }
+  &::before {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background-color: $colorNormal;
+    transform-origin: center;
+    transform: translate3d(-50%, -50%, 0) scale3d(0, 0, 0);
+    transition: transform 0.45s ease-in-out;
+  }
+  &:hover {
+    background: $colorNormal;
+    cursor: pointer;
+    transition: 0.8s;
+    color: $colorDark;
+  }
+  &:hover::before {
+    transform: translate3d(-50%, -50%, 0) scale3d(20, 20, 20);
+  }
+}
+/*! end Global Rules*/
+/*! start code */
+.book {
+  /*! start header */
+  header {
+    background: {
+      image: url(../images/book/hero-bg-tablet@2x.jpg);
+      repeat: no-repeat;
+      size: cover;
+      position: center center;
+    }
+    height: 36rem;
+    /* start nav */
+    nav {
+      text-align: start;
+      padding: 3.75rem 0;
+    }
+    /* end nav */
+    /* start intro */
+    .intro {
+      text-align: start;
+      padding: 6.5rem 0;
+      color: $colorNormal;
+      .intro-title {
+        max-width: 25rem;
+        font: {
+          size: 4.5rem;
+          weight: 200;
+        }
+      }
+      .intro-subtitle {
+        max-width: 21.875rem;
+        padding: 1.25rem 0 2.5rem;
+        line-height: 1.5;
+        font: {
+          size: 1.1rem;
+          weight: 400;
+        }
+      }
+      .intro-btn {
+        @extend %btnBook;
+        width: fit-content;
+        color: $colorNormal;
+        background-color: transparent;
+        border: 1px solid $colorNormal;
+        display: none;
+      }
+    }
+    /* end intro  */
+  }
+  /*! end header */
+  /*! start card */
+  .card {
+    position: relative;
+    z-index: 200;
+    background: {
+      image: url(../images/patterns/pattern-curve-top-right.svg),
+        url(../images/patterns/pattern-lines.svg);
+      position-y: 11rem, 8rem;
+      position-x: 0vw, 48vw;
+      repeat: no-repeat;
+    }
+    form {
+      width: 30rem;
+      padding: 40px;
+      background-color: $colorNormal;
+      position: relative;
+      top: -18rem;
+      right: -55%;
+      box-shadow: $card-shadow;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-direction: column;
+      z-index: 100;
+      .name-field,
+      .email-field,
+      .date-field,
+      .time-field {
+        @extend %field;
+      }
+      .email-field {
+        input {
+          text-transform: none;
+        }
+      }
+      .date-field,
+      .time-field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.75rem;
+        .all-text {
+          p {
+            white-space: nowrap;
+            text-transform: capitalize;
+            font: {
+              size: 1.2rem;
+              weight: 200;
+              family: "League Spartan", sans-serif;
+            }
+          }
+        }
+        .all-input {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1.75rem;
+          position: relative;
+          input {
+            text-transform: uppercase;
+          }
+        }
+      }
+      .time-field {
+        .list-of-time {
+          opacity: 0.5;
+          position: relative;
+          .time-now {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-transform: uppercase;
+            border-bottom: 1px solid $colorHeading;
+            padding: 0rem 0.4rem 0.75rem;
+            width: 4.2rem;
+            font: {
+              size: 1.2rem;
+              weight: 200;
+              family: "League Spartan", sans-serif;
+            }
+            svg {
+              transition: 0.8s;
+            }
+          }
+          .flip {
+            svg {
+              transform: rotate(-180deg);
+              transition: 0.8s;
+            }
+          }
+          .option-list {
+            display: none;
+          }
+          .active {
+            display: block;
+            position: absolute;
+            top: 3rem;
+            left: -0.375rem;
+            list-style-type: none;
+            text-transform: uppercase;
+            width: 5rem;
+            padding: 0.875rem;
+            background-color: $colorNormal;
+            box-shadow: 0 1.5rem 2.5rem rgba(56, 66, 85, 0.25);
+            font: {
+              size: 1.2rem;
+              weight: 200;
+              family: "League Spartan", sans-serif;
+            }
+            li {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              transition: 0.8s;
+              &:hover {
+                transform: scale(1.06);
+                transition: 0.8s;
+              }
+              svg {
+                display: none;
+              }
+            }
+            li:first-child {
+              padding-bottom: 0.5rem;
+              svg {
+                display: block;
+              }
+            }
+            li:nth-child(2) {
+              justify-content: flex-end;
+            }
+          }
+          &:hover {
+            opacity: 1;
+            cursor: pointer;
+          }
+        }
+      }
+      .quantity {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        background-color: transparent;
+        width: -webkit-fill-available;
+        border-bottom: 1px solid $colorHeading;
+        padding: 1.75rem 0rem 1rem;
+        .decrement,
+        .increment {
+          border: none;
+          outline: none;
+          cursor: pointer;
+          background-color: transparent;
+          color: $color-beaver;
+          font-weight: 700;
+          &:hover {
+            transform: scale(1.08);
+          }
+          &::after {
+            font: {
+              family: "Font Awesome 6 Free";
+              weight: 700;
+              size: 1rem;
+            }
+          }
+        }
+        .decrement {
+          &::after {
+            content: "\f068";
+          }
+        }
+        .increment {
+          &::after {
+            content: "\2b";
+          }
+        }
+        .peo {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: -webkit-fill-available;
+          white-space: nowrap;
+          input[type="number"] {
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+              appearance: none;
+            }
+            -webkit-appearance: none;
+            -moz-appearance: textfield;
+            appearance: none;
+            border: none;
+            outline: none;
+            width: 2.8125rem;
+            text-align: center;
+            background-color: transparent;
+            font-weight: 700;
+          }
+          input[type="number"],
+          .ple {
+            font: {
+              size: 1.5rem;
+              weight: 400;
+              family: "League Spartan", sans-serif;
+            }
+          }
+        }
+      }
+      .card-btn {
+        @extend %btnBook;
+      }
+      .nomber-people,
+      .we-order,
+      .name-order {
+        text-align: center;
+        text-transform: uppercase;
+        color: $colorSubheading;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 1.4rem;
+        font: {
+          size: 1.5rem;
+          weight: 400;
+          family: "League Spartan", sans-serif;
+        }
+        p {
+          color: $colorDark;
+          font: {
+            size: 1.5rem;
+            weight: 500;
+            family: "League Spartan", sans-serif;
+          }
+        }
+      }
+    }
+  }
+  /*! end card */
+  /*! start footer */
+  .footer {
+    background-color: $colorDark;
+    .information {
+      padding: 4rem 0rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      .text-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .contact,
+        .time {
+          color: $colorNormal;
+          margin-right: 6.2rem;
+          .text-footer {
+            line-height: 2;
+            opacity: 0.8;
+          }
+        }
+        /*! start Attribution */
+        .attribution {
+          color: $colorNormal;
+          line-height: 1.5;
+          letter-spacing: 1.2px;
+          position: absolute;
+          bottom: 1.125rem;
+          left: 32%;
+          font: {
+            size: 14px;
+            weight: 600;
+          }
+          a {
+            letter-spacing: normal;
+            text-decoration: none;
+            text-transform: capitalize;
+            color: $color-beaver;
+            font: {
+              size: 12px;
+              weight: 400;
+            }
+            white-space: nowrap;
+            &:hover::after {
+              font-family: "Font Awesome 6 Free";
+              font-weight: 600;
+              content: "\f0a9";
+              font-size: 12px;
+              padding: 0 8px;
+            }
+          }
+        }
+        /*! end Attribution */
+      }
+    }
+  }
+  /*! end footer */
+  /*! start style for different screens */
+  @include media("<=1029px") {
+    /*! start card */
+    .card {
+      background-position-x: -8vw, 39vw;
+      form {
+        right: -48%;
+      }
+    }
+  }
+  @include media("<=SMdesktop") {
+    /*! start header */
+    header {
+      .intro {
+        .intro-title {
+          max-width: 18.875rem;
+          font-size: 3.5rem;
+        }
+        .intro-subtitle {
+          max-width: 17rem;
+          font-size: 1rem;
+        }
+      }
+    }
+    /*! start card */
+    .card {
+      background-position-x: -36vw, 30vw;
+      form {
+        right: -44%;
+      }
+    }
+  }
+  @include media("<=890px") {
+    /*! start header */
+    header {
+      .intro {
+        .intro-subtitle {
+          max-width: 14rem;
+        }
+      }
+    }
+    /*! start card */
+    .card {
+      form {
+        right: -41%;
+        width: 26rem;
+      }
+    }
+  }
+  @include media("<=tablet") {
+    /*! start header */
+    header {
+      height: 45rem;
+      nav {
+        text-align: center;
+      }
+      .intro {
+        .intro-title {
+          text-align: center;
+          margin: auto;
+          max-width: 20rem;
+        }
+        .intro-subtitle {
+          text-align: center;
+          max-width: 20rem;
+          margin: auto;
+        }
+        .intro-btn {
+          display: block;
+          text-align: center;
+          margin: auto;
+        }
+      }
+    }
+    /*! start card */
+    .card {
+      background-position-x: -80vw, 2vw;
+      background-position-y: 18rem, 26rem;
+      form {
+        top: -6rem;
+        right: 0;
+        margin: auto;
+        .date-field,
+        .time-field {
+          flex-wrap: wrap;
+        }
+      }
+    }
+    /*! start footer */
+    .footer {
+      .information {
+        align-items: baseline;
+        .text-footer {
+          flex-direction: column;
+          align-items: self-start;
+          gap: 2.5rem;
+          .contact,
+          .time {
+            margin-right: 1.875rem;
+          }
+          /*! start Attribution */
+          .attribution {
+            position: relative;
+            left: 0%;
+            bottom: 0rem;
+          }
+        }
+      }
+    }
+  }
+  @include media("<=450px") {
+    /*! start card */
+    .card {
+      background-position-x: -150vw, 2vw;
+      form {
+        width: 20rem;
+      }
+    }
+    /*! start footer */
+    .footer {
+      .information {
+        align-items: center;
+        flex-direction: column;
+        gap: 2.5rem;
+        .text-footer {
+          align-items: center;
+          .contact,
+          .time {
+            margin-right: 0rem;
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+  @include media("<=phone") {
+    /*! start header */
+    header {
+      .intro {
+        .intro-subtitle {
+          max-width: 16rem;
+        }
+        .intro-btn {
+          padding: 0.9375rem 1.75rem;
+        }
+      }
+    }
+    /*! start card */
+    .card {
+      background-position-x: -200vw, 2vw;
+      form {
+        width: 18rem;
+        .card-btn {
+          padding: 0.9375rem 1.75rem;
+        }
+      }
+    }
+  }
+  /*! end style for different screens */
+}
+/*! end code */

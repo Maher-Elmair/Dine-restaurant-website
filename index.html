@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Add a Favicon to your Site -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <!--Font Awesone Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <!--Main Template Css File-->
+    <link rel="stylesheet" href="Css/style.css">
+    <title>Frontend Mentor | Dine Website</title>
+</head>
+
+<body>
+    <div class="main">
+        <div class="app">
+            <!-- start header -->
+            <header>
+                <div class="container">
+                    <!-- start nav -->
+                    <nav>
+                        <img src="images/logo site.svg" alt="logo">
+                    </nav>
+                    <!-- end nav -->
+                    <!-- start intro -->
+                    <section class="intro">
+                        <h1 class="intro-title">Exquisite dining since 1989</h1>
+                        <p class="intro-subtitle">Experience our seasonal menu in beautiful country surroundings. Eat
+                            the freshest produce from the comfort of our farmhouse.</p>
+                        <!-- <button class="intro-btn"><a href="booking.html">Book a table</a></button> -->
+                        <button class="intro-btn" type="button" onclick="location.href='./Html/booking.html'">Book a
+                            table</button>
+                    </section>
+                    <!-- end intro -->
+                </div>
+            </header>
+            <!-- end header -->
+            <!-- start middle -->
+            <section class="middle">
+                <div class="container">
+                    <div class="middle-content-first ">
+                        <div class="image">
+                        </div>
+                        <div class="content-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="71" height="7">
+                                <g fill="none" fill-rule="evenodd">
+                                    <path fill="#9E7F66" d="M15 3h56v1H15z"></path>
+                                    <circle cx="3.5" cy="3.5" r="3" stroke="#9E7F66"></circle>
+                                </g>
+                            </svg>
+                            <h1>Enjoyable place for all the family</h1>
+                            <p>Our relaxed surroundings make dining with us a great experience for everyone. We can even
+                                arrange a tour of the farm before your meal.</p>
+                        </div>
+                    </div>
+                    <div class="middle-content-second">
+                        <div class="image">
+                        </div>
+                        <div class="content-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="71" height="7">
+                                <g fill="none" fill-rule="evenodd">
+                                    <path fill="#9E7F66" d="M15 3h56v1H15z"></path>
+                                    <circle cx="3.5" cy="3.5" r="3" stroke="#9E7F66"></circle>
+                                </g>
+                            </svg>
+                            <h1>The most locally sourced food</h1>
+                            <p>All our ingredients come directly from our farm or local fishery. So you can be sure that
+                                you’re eating the freshest, most sustainable food.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end middle -->
+            <!-- start highlights -->
+            <section class="highlights">
+                <div class="container content">
+                    <div class="content-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="71" height="7">
+                            <g fill="none" fill-rule="evenodd">
+                                <path fill="#9E7F66" d="M15 3h56v1H15z"></path>
+                                <circle cx="3.5" cy="3.5" r="3" stroke="#9E7F66"></circle>
+                            </g>
+                        </svg>
+                        <h1>A few highlights from our menu</h1>
+                        <p>We cater for all dietary requirements, but here’s a glimpse at some of our diner’s
+                            favourites. Our menu is revamped every season.</p>
+                    </div>
+                    <div class="content-items">
+                        <div class="first-item">
+                            <div class="content-image">
+                                <div class="image"></div>
+                            </div>
+                            <div class="item-text">
+                                <h1>Seared Salmon Fillet</h1>
+                                <p>Our locally sourced salmon served with a refreshing buckwheat summer salad.</p>
+                            </div>
+                        </div>
+
+                        <div class="section-item">
+                            <div class="content-image">
+                                <div class="image"></div>
+                            </div>
+                            <div class="item-text">
+                                <h1>Rosemary Filet Mignond</h1>
+                                <p>Our prime beef served to your taste with a delicious choice of seasonal sides.</p>
+                            </div>
+                        </div>
+
+                        <div class="third-item">
+                            <div class="content-image">
+                                <div class="image"></div>
+                            </div>
+                            <div class="item-text">
+                                <h1>Summer Fruit Chocolate Mousse</h1>
+                                <p>Creamy mousse combined with summer fruits and dark chocolate shavings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- end highlights -->
+            <!-- start gathering -->
+            <section class="gathering">
+                <div class="container gathering-container">
+                    <div class="images-container shadow">
+                        <div id="family_images" class="images"></div>
+                        <div id="special_images" class="images"></div>
+                        <div id="social_images" class="images"></div>
+                    </div>
+                    <div class="text-container">
+                        <div class="details" id="family_details">
+                            <h2 class="title-details">Family Gathering</h2>
+                            <p class="subtitle-details">We love catering for entire families. So please bring everyone
+                                along for a special meal
+                                with your
+                                loved ones. We’ll provide a memorable experience for all.</p>
+                            <!-- <button class="btn-details"><a href="booking.html">Book a table</a></button> -->
+                            <button class="btn-details" type="button" onclick="location.href='./Html/booking.html'">Book a
+                                table</button>
+                        </div>
+                        <div class="details" id="special_details">
+                            <h2 class="title-details">Special Events</h2>
+                            <p class="subtitle-details">Whether it’s a romantic dinner or special date you’re
+                                celebrating with others we’ll look
+                                after you.
+                                We’ll be sure to mark your special date with an unforgettable meal.</p>
+                            <!-- <button class="btn-details"><a href="booking.html">Book a table</a></button> -->
+                            <button class="btn-details" type="button" onclick="location.href='./Html/booking.html'">Book a
+                                table</button>
+                        </div>
+                        <div class="details" id="social_details">
+                            <h2 class="title-details">Social Events</h2>
+                            <p class="subtitle-details">Are you looking to have a larger social event? No problem! We’re
+                                more than happy to cater
+                                for big
+                                parties. We’ll work with you to make your event a hit with everyone.</p>
+                            <!-- <button class="btn-details"><a href="booking.html">Book a table</a></button> -->
+                            <button class="btn-details" type="button" onclick="location.href='./Html/booking.html'">Book a
+                                table</button>
+                        </div>
+                        <ul class="list-item">
+                            <li class="item active" onclick="showEvent(event, 'family_images', 'family_details')">
+                                Family Gathering</li>
+                            <li class="item" onclick="showEvent(event, 'special_images', 'special_details')">
+                                Special
+                                Events</li>
+                            <li class="item" onclick="showEvent(event, 'social_images', 'social_details')">Social
+                                Events</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- end gathering -->
+            <!-- start calltoaction -->
+            <section class="calltoaction">
+                <div class="container content">
+                    <h2>Ready to make a reservation?</h2>
+                    <!-- <button class="calltoaction-btn"><a href="booking.html">Book a table</a></button> -->
+                    <button class="calltoaction-btn" type="button" onclick="location.href='./Html/booking.html'">Book a
+                        table</button>
+                </div>
+            </section>
+            <!-- start calltoaction -->
+            <!-- start footer -->
+            <footer class="footer">
+                <div class="container information">
+                    <div class="logo-footer">
+                        <img src="images/logo site.svg" alt="">
+                    </div>
+                    <div class="text-footer">
+                        <div class="contact">
+                            <p class="text-footer">Marthwaite, Sedbergh
+                                <br>Cumbria
+                                <br>+00 44 123 4567
+                            </p>
+                        </div>
+                        <div class="time">
+                            <p class="text-footer">Open Times
+                                <br>Mon - Fri: 09:00 AM - 10:00 PM
+                                <br>Sat - Sun: 09:00 AM -
+                                11:30 PM
+                            </p>
+                        </div>
+                        <!-- start Attribution -->
+                        <div class="attribution">
+                            Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend
+                                Mentor</a>.
+                            Coded by <a href="https://github.com/Maher-Elmair">Maher Elmair</a>.
+                        </div>
+                    </div>
+                    <!-- end Attribution -->
+                </div>
+            </footer>
+            <!-- end footer -->
+        </div>
+    </div>
+    <!--Main Template Java Script File-->
+    <script src="JavaScript/index.js"></script>
+</body>
+
+</html>
